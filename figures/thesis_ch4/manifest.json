@@ -1,0 +1,834 @@
+{
+  "fig_4_01": {
+    "file": "fig_4_01.png",
+    "source": "data/raw/rides_farvardin_1403.csv (hour_of_day, all 104,770 requests)",
+    "n_requests": 104770,
+    "n_days": 30,
+    "hourly_counts": [
+      878,
+      533,
+      346,
+      269,
+      270,
+      459,
+      1301,
+      5010,
+      8086,
+      6698,
+      5497,
+      5771,
+      6328,
+      5356,
+      4873,
+      5418,
+      6731,
+      8915,
+      8515,
+      7666,
+      6256,
+      4989,
+      3049,
+      1556
+    ],
+    "morning_peak_hour": 8,
+    "morning_peak_requests": 8086,
+    "evening_peak_hour": 17,
+    "evening_peak_requests": 8915,
+    "trough_hour": 3,
+    "trough_requests": 269,
+    "trough_2_4_range": [
+      269,
+      346
+    ],
+    "peak_trough_ratio": 33.141263940520446
+  },
+  "fig_4_02": {
+    "file": "fig_4_02.png",
+    "source": "data/calibration/zones.json (14 k-means zones of the raw requests)",
+    "n_zones": 14,
+    "total_requests": 104770,
+    "zones_ranked": [
+      {
+        "zone_id": 3,
+        "n_trips": 10149,
+        "share_pct": 9.686933282428175,
+        "lat": 35.693410051390806,
+        "lon": 51.350573514993094
+      },
+      {
+        "zone_id": 6,
+        "n_trips": 10124,
+        "share_pct": 9.663071489930324,
+        "lat": 35.69721352073002,
+        "lon": 51.39618790121008
+      },
+      {
+        "zone_id": 1,
+        "n_trips": 9882,
+        "share_pct": 9.432089338551112,
+        "lat": 35.75348920094539,
+        "lon": 51.40125741667505
+      },
+      {
+        "zone_id": 7,
+        "n_trips": 9726,
+        "share_pct": 9.283191753364513,
+        "lat": 35.76420833302431,
+        "lon": 51.419742008961684
+      },
+      {
+        "zone_id": 8,
+        "n_trips": 7787,
+        "share_pct": 7.432471127231077,
+        "lat": 35.728572940632226,
+        "lon": 51.47497342148548
+      },
+      {
+        "zone_id": 0,
+        "n_trips": 7626,
+        "share_pct": 7.278801183544909,
+        "lat": 35.80558809628755,
+        "lon": 51.43181261275089
+      },
+      {
+        "zone_id": 5,
+        "n_trips": 7143,
+        "share_pct": 6.817791352486399,
+        "lat": 35.69164469644103,
+        "lon": 51.31522348597348
+      },
+      {
+        "zone_id": 12,
+        "n_trips": 6701,
+        "share_pct": 6.395914861124368,
+        "lat": 35.72336516354446,
+        "lon": 51.41328491257806
+      },
+      {
+        "zone_id": 2,
+        "n_trips": 6679,
+        "share_pct": 6.374916483726258,
+        "lat": 35.716434327601675,
+        "lon": 51.49813117165072
+      },
+      {
+        "zone_id": 13,
+        "n_trips": 6519,
+        "share_pct": 6.222201011740002,
+        "lat": 35.73602404328473,
+        "lon": 51.515825261089795
+      },
+      {
+        "zone_id": 11,
+        "n_trips": 6510,
+        "share_pct": 6.213610766440775,
+        "lat": 35.71442321163614,
+        "lon": 51.32020584346621
+      },
+      {
+        "zone_id": 9,
+        "n_trips": 6278,
+        "share_pct": 5.9921733320607045,
+        "lat": 35.71847985303973,
+        "lon": 51.388061189404816
+      },
+      {
+        "zone_id": 4,
+        "n_trips": 5152,
+        "share_pct": 4.917438197957431,
+        "lat": 35.59705644041149,
+        "lon": 51.43214606444099
+      },
+      {
+        "zone_id": 10,
+        "n_trips": 4494,
+        "share_pct": 4.289395819413954,
+        "lat": 35.66576575423729,
+        "lon": 51.38390775691347
+      }
+    ],
+    "top3_share": 0.2878209411090961,
+    "bottom6_share": 0.34009735611339126,
+    "max_min_ratio": 2.258344459279039
+  },
+  "fig_4_03": {
+    "file": "fig_4_03.png",
+    "source": "data/raw/rides_farvardin_1403.csv: patience_min of trip_status == cancelled_by_passenger; ABM Gamma from targets.json (shape) + calibration_summary.json (scale)",
+    "n_cancelled": 27174,
+    "gamma_shape": 1.0377156230043196,
+    "gamma_scale_min": 1.9305256670636017,
+    "mean_min": 2.0033366453227353,
+    "median_min": 1.35,
+    "share_within_2min": 0.6488923235445646,
+    "share_within_5min": 0.9231250459998528,
+    "share_after_5min": 0.0768749540001472,
+    "abm_patience_gamma": {
+      "shape": 0.997304960225585,
+      "scale_min": 6.0
+    }
+  },
+  "fig_4_04": {
+    "file": "fig_4_04.png",
+    "source": "experiments/results/calibration_summary.json (calibrated) + data/calibration/targets.json",
+    "patterns": {
+      "CR": {
+        "target": 61.53574496516179,
+        "abm": 60.893043175139304,
+        "mape_pct": 1.0444365147222072,
+        "unit": "%"
+      },
+      "cancel": {
+        "target": 25.990264388660876,
+        "abm": 26.776165924423072,
+        "mape_pct": 3.023830477480912,
+        "unit": "%"
+      },
+      "no_driver": {
+        "target": 12.473990646177342,
+        "abm": 11.983594107130003,
+        "mape_pct": 3.931352467364731,
+        "unit": "%"
+      },
+      "DU": {
+        "target": 63.643567815214276,
+        "abm": 43.84290209833917,
+        "mape_pct": 31.111809718721762,
+        "unit": "%"
+      },
+      "WT": {
+        "target": 2.51536132524701,
+        "abm": 3.63495564396692,
+        "mape_pct": 44.51027800588311,
+        "unit": "min"
+      }
+    },
+    "calibrated_parameters": {
+      "no_driver_threshold_steps": 2,
+      "search_radius_km": 1.5,
+      "n_drivers": 275,
+      "p_cancel_per_step": 0.5,
+      "patience_scale": 6.0,
+      "acceptance_beta_a": 7.0,
+      "acceptance_beta_b": 1.5
+    }
+  },
+  "fig_4_05": {
+    "file": "fig_4_05.png",
+    "source": "experiments/results/thesis_ch4/baselines_30seeds_abm_direct.csv (ABM-direct pipeline, seeds 10000-10029). Greedy here is the ABM-direct Greedy of Table 4-8 (0.6251); the gym_env Greedy used for the RL comparison is 0.6161.",
+    "seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019,
+      10020,
+      10021,
+      10022,
+      10023,
+      10024,
+      10025,
+      10026,
+      10027,
+      10028,
+      10029
+    ],
+    "Hungarian-Batch": {
+      "n": 30,
+      "mean": 0.4518629787506818,
+      "std": 0.012349169779248187,
+      "min": 0.4260114037469454,
+      "max": 0.4764295676429567,
+      "ci95_bca": [
+        0.4474215520510926,
+        0.45605261614698295
+      ]
+    },
+    "Random": {
+      "n": 30,
+      "mean": 0.6150570092916373,
+      "std": 0.022343914240972863,
+      "min": 0.5741969737191399,
+      "max": 0.6676242459063487,
+      "ci95_bca": [
+        0.6074269031911325,
+        0.6232015039667944
+      ]
+    },
+    "Greedy (ABM-direct)": {
+      "n": 30,
+      "mean": 0.6250838270427326,
+      "std": 0.02352791542179036,
+      "min": 0.5559174809989142,
+      "max": 0.6690482995141469,
+      "ci95_bca": [
+        0.6163263591993764,
+        0.6326733976653327
+      ]
+    },
+    "Hungarian-Resolve": {
+      "n": 30,
+      "mean": 0.6284375109426189,
+      "std": 0.019305666894476294,
+      "min": 0.5861315861315861,
+      "max": 0.6618051733626857,
+      "ci95_bca": [
+        0.6216375380368807,
+        0.6351167717902153
+      ]
+    },
+    "calibration_target_CR": 0.6154
+  },
+  "fig_4_06": {
+    "file": "fig_4_06.png",
+    "source": "experiments/logs/dqn_training.csv (300 episodes)",
+    "reward_mean": -2565.0541925381262,
+    "reward_min": -2849.9592086345306,
+    "reward_max": -2335.9437996093743,
+    "loss_start": 0.3279007015384859,
+    "loss_mean_last100": 0.3608364605326417,
+    "q_start": -0.9771417692926336,
+    "q_max": 11.33006542560192,
+    "q_max_episode": 65,
+    "q_mean_last50": 7.767279865640504,
+    "epsilon_start": 0.9931695,
+    "epsilon_end": 0.050000000000000044,
+    "epsilon_floor_episode": 140,
+    "epsilon_floor_env_step": 100579,
+    "training_wall_time_h": 8.675416666666667
+  },
+  "fig_4_07": {
+    "file": "fig_4_07.png",
+    "source": "experiments/logs/dqn_training.csv (validation every 10 episodes) + rl_30seeds_gym_env.csv (Greedy line)",
+    "val_episodes": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      300
+    ],
+    "val_CR": [
+      0.61121,
+      0.61189,
+      0.60318,
+      0.607,
+      0.61081,
+      0.61297,
+      0.60542,
+      0.61025,
+      0.61513,
+      0.60391,
+      0.599,
+      0.60738,
+      0.61655,
+      0.62572,
+      0.61662,
+      0.61854,
+      0.61288,
+      0.61403,
+      0.60176,
+      0.60641,
+      0.60564,
+      0.6111,
+      0.60198,
+      0.60446,
+      0.61407,
+      0.62039,
+      0.59001,
+      0.60317,
+      0.61885,
+      0.61689
+    ],
+    "cr_best_episode": 140,
+    "cr_best_val_CR": 0.6257158250299379,
+    "post_best_range": [
+      0.5900093974878313,
+      0.6203873923094788
+    ],
+    "greedy_line": 0.6160936684187774
+  },
+  "fig_4_08": {
+    "file": "fig_4_08.png",
+    "source": "experiments/results/thesis_ch4/dqn_checkpoint_sweep_30seeds.csv (torch-free numpy evaluation of the saved checkpoints in RideHailingEnv, seeds 10000-10029; dqn_final.pt is byte-identical to dqn_ep300.pt)",
+    "checkpoints": {
+      "dqn_ep50": {
+        "n": 30,
+        "mean": 0.6157774870976241,
+        "std": 0.017321595487726903,
+        "min": 0.566990291262136,
+        "max": 0.6533259729505935,
+        "ci95_bca": [
+          0.6095731863860566,
+          0.6216926205608794
+        ]
+      },
+      "dqn_ep100": {
+        "n": 30,
+        "mean": 0.6164159925603658,
+        "std": 0.020761193946569747,
+        "min": 0.5677002583979328,
+        "max": 0.6515912897822446,
+        "ci95_bca": [
+          0.6088754860150624,
+          0.6233593252040424
+        ]
+      },
+      "dqn_ep150": {
+        "n": 30,
+        "mean": 0.6162395056724354,
+        "std": 0.02380384431043502,
+        "min": 0.5757093609122249,
+        "max": 0.6647482014388489,
+        "ci95_bca": [
+          0.6083419792695688,
+          0.6248576880585145
+        ]
+      },
+      "dqn_ep200": {
+        "n": 30,
+        "mean": 0.6135728184323601,
+        "std": 0.02252065386294213,
+        "min": 0.5672140272752575,
+        "max": 0.6577162238552855,
+        "ci95_bca": [
+          0.6057156514406086,
+          0.6213278411718577
+        ]
+      },
+      "dqn_ep250": {
+        "n": 30,
+        "mean": 0.6107029808910465,
+        "std": 0.02076025782451931,
+        "min": 0.5551371705217859,
+        "max": 0.6585094549499444,
+        "ci95_bca": [
+          0.6033124588189592,
+          0.6176551316344265
+        ]
+      },
+      "dqn_ep300": {
+        "n": 30,
+        "mean": 0.614833663147593,
+        "std": 0.02115483553206782,
+        "min": 0.5699467339500981,
+        "max": 0.6523013778950454,
+        "ci95_bca": [
+          0.6069335157623585,
+          0.6218887893843695
+        ]
+      }
+    },
+    "best_checkpoint": "dqn_ep100",
+    "greedy_line": 0.6160936684187774,
+    "ep300_max_abs_diff_vs_paired_table": 0.0,
+    "ep300_10seed_sweep_mean_for_reference": 0.625
+  },
+  "fig_4_09": {
+    "file": "fig_4_09.png",
+    "source": "experiments/logs/v_training.csv (300 episodes)",
+    "reward_min": -2668.417324281714,
+    "reward_max": -2119.780021868298,
+    "reward_mean": -2372.70543071614,
+    "td_loss_min": 0.0412928442324899,
+    "td_loss_max": 0.0920299094272997,
+    "td_loss_mean": 0.05125030644901527,
+    "v_start": -0.1684490709600082,
+    "v_ep100": -3.0529368033540307,
+    "v_final": -4.48657610762978,
+    "train_CR_first10": 0.6081407753746868,
+    "train_CR_last10": 0.6145667748055624,
+    "train_CR_max": 0.6683982683982684,
+    "training_wall_time_h": 2.012777777777778
+  },
+  "fig_4_10": {
+    "file": "fig_4_10.png",
+    "source": "experiments/logs/v_training.csv (val_CR column, every 10 episodes) + rl_30seeds_gym_env.csv (Greedy line)",
+    "val_episodes": [
+      0,
+      9,
+      19,
+      29,
+      39,
+      49,
+      59,
+      69,
+      79,
+      89,
+      99,
+      109,
+      119,
+      129,
+      139,
+      149,
+      159,
+      169,
+      179,
+      189,
+      199,
+      209,
+      219,
+      229,
+      239,
+      249,
+      259,
+      269,
+      279,
+      289,
+      299
+    ],
+    "val_CR": [
+      0.60277,
+      0.61758,
+      0.60096,
+      0.60866,
+      0.5994,
+      0.60213,
+      0.6194,
+      0.61294,
+      0.6116,
+      0.61724,
+      0.61554,
+      0.62174,
+      0.61084,
+      0.60514,
+      0.6106,
+      0.60105,
+      0.61665,
+      0.6064,
+      0.61949,
+      0.61383,
+      0.61894,
+      0.61963,
+      0.60543,
+      0.61051,
+      0.61143,
+      0.61986,
+      0.61807,
+      0.61496,
+      0.61098,
+      0.60894,
+      0.61277
+    ],
+    "cr_best_episode": 109,
+    "cr_best_val_CR": 0.6217401878193944,
+    "val_CR_ep0": 0.6027658691421096,
+    "val_CR_ep9": 0.6175772670799275,
+    "post_best_range": [
+      0.6010491659727488,
+      0.6198589673414169
+    ],
+    "greedy_line": 0.6160936684187774
+  },
+  "fig_4_11": {
+    "file": "fig_4_11.png",
+    "source": "dqn_training.csv + v_training.csv (val_CR) + rl_30seeds_gym_env.csv (Greedy line)",
+    "q_cr_best": [
+      140,
+      0.6257158250299379
+    ],
+    "v_cr_best": [
+      109,
+      0.6217401878193944
+    ],
+    "q_post_range": [
+      0.5900093974878313,
+      0.6203873923094788
+    ],
+    "v_post_range": [
+      0.6010491659727488,
+      0.6198589673414169
+    ],
+    "greedy_line": 0.6160936684187774,
+    "q_params": 109313,
+    "v_params": 13569,
+    "param_ratio": 8.056083720244676,
+    "q_train_h": 8.675416666666667,
+    "v_train_h": 2.012777777777778
+  },
+  "fig_4_12": {
+    "file": "fig_4_12.png",
+    "source": "baselines_30seeds_abm_direct.csv (Hungarian-Batch, Random, Hungarian-Resolve; ABM-direct pipeline) + rl_30seeds_gym_env.csv (Q-network, Greedy, V-network; gym env pipeline); seeds 10000-10029; BCa bootstrap CI, 10,000 resamples",
+    "methods": {
+      "Hungarian-Batch": {
+        "n": 30,
+        "mean": 0.4518629787506818,
+        "std": 0.012349169779248187,
+        "min": 0.4260114037469454,
+        "max": 0.4764295676429567,
+        "ci95_bca": [
+          0.4474215520510926,
+          0.45605261614698295
+        ]
+      },
+      "Random": {
+        "n": 30,
+        "mean": 0.6150570092916373,
+        "std": 0.022343914240972863,
+        "min": 0.5741969737191399,
+        "max": 0.6676242459063487,
+        "ci95_bca": [
+          0.6074269031911325,
+          0.6232015039667944
+        ]
+      },
+      "Q-network": {
+        "n": 30,
+        "mean": 0.614833663147593,
+        "std": 0.02115483553206782,
+        "min": 0.5699467339500981,
+        "max": 0.6523013778950454,
+        "ci95_bca": [
+          0.6069335157623585,
+          0.6218887893843695
+        ]
+      },
+      "Greedy": {
+        "n": 30,
+        "mean": 0.6160936684187774,
+        "std": 0.021105928041755144,
+        "min": 0.5837618403247632,
+        "max": 0.6577815993121238,
+        "ci95_bca": [
+          0.6089756256050524,
+          0.6238221053960592
+        ]
+      },
+      "V-network": {
+        "n": 30,
+        "mean": 0.623569873169928,
+        "std": 0.020636285017079304,
+        "min": 0.5688415446071904,
+        "max": 0.6702247191011236,
+        "ci95_bca": [
+          0.6161462956848196,
+          0.6306259967239878
+        ]
+      },
+      "Hungarian-Resolve": {
+        "n": 30,
+        "mean": 0.6284375109426189,
+        "std": 0.019305666894476294,
+        "min": 0.5861315861315861,
+        "max": 0.6618051733626857,
+        "ci95_bca": [
+          0.6216375380368807,
+          0.6351167717902153
+        ]
+      }
+    },
+    "calibration_target_CR": 0.6154
+  },
+  "fig_4_13": {
+    "file": "fig_4_13.png",
+    "source": "experiments/results/thesis_ch4/rl_30seeds_gym_env.csv (dqn = dqn_ep300, vnet = v_best ep109, greedy = gym env), seeds 10000-10029",
+    "tests": {
+      "Q-network vs Greedy": {
+        "n": 30,
+        "mean_diff": -0.0012600052711844649,
+        "median_diff": -0.0037400577363377874,
+        "sd_diff": 0.02052362037716258,
+        "d_z": -0.06139293399650489,
+        "W_two_sided": 210.0,
+        "p_two_sided": 0.6554384250193834,
+        "W_one_sided": 210.0,
+        "p_one_sided": 0.6795872980728745,
+        "rank_biserial": -0.09677419354838712,
+        "ci95_bca": [
+          -0.007987677696318042,
+          0.006281161578850329
+        ],
+        "ci95_percentile": [
+          -0.008319887417470676,
+          0.006016414518104055
+        ],
+        "wins_a": 12,
+        "wins_b": 18,
+        "ties": 0,
+        "tost_margin": 0.015,
+        "tost_p": 0.0004901889876855256,
+        "tost_equivalent": true,
+        "ci90_t": [
+          -0.007626775744175552,
+          0.005106765201806623
+        ]
+      },
+      "V-network vs Greedy": {
+        "n": 30,
+        "mean_diff": 0.007476204751150713,
+        "median_diff": 0.008408304066187422,
+        "sd_diff": 0.02482613535975696,
+        "d_z": 0.30114251142244247,
+        "W_two_sided": 145.0,
+        "p_two_sided": 0.07324407435953617,
+        "W_one_sided": 320.0,
+        "p_one_sided": 0.036622037179768085,
+        "rank_biserial": 0.3763440860215054,
+        "ci95_bca": [
+          -0.001936628758656377,
+          0.015702418330096404
+        ],
+        "ci95_percentile": [
+          -0.0013584866747585471,
+          0.01608054342156302
+        ],
+        "wins_a": 20,
+        "wins_b": 10,
+        "ties": 0,
+        "tost_margin": 0.015,
+        "tost_p": 0.0538532313349648,
+        "tost_equivalent": false,
+        "ci90_t": [
+          -0.00022527786557428615,
+          0.015177687367875711
+        ]
+      },
+      "V-network vs Q-network": {
+        "n": 30,
+        "mean_diff": 0.008736210022335178,
+        "median_diff": 0.010259073645871974,
+        "sd_diff": 0.025359943679444632,
+        "d_z": 0.34448854196061435,
+        "W_two_sided": 139.0,
+        "p_two_sided": 0.054921628907322884,
+        "W_one_sided": 326.0,
+        "p_one_sided": 0.027460814453661442,
+        "rank_biserial": 0.40215053763440856,
+        "ci95_bca": [
+          -0.0007683456723886596,
+          0.01723585453388985
+        ],
+        "ci95_percentile": [
+          -0.00029062819366309546,
+          0.017521971381186184
+        ],
+        "wins_a": 19,
+        "wins_b": 11,
+        "ties": 0,
+        "tost_margin": 0.015,
+        "tost_p": 0.09327884425574899,
+        "tost_equivalent": false,
+        "ci90_t": [
+          0.0008691311323617106,
+          0.016603288912308646
+        ]
+      }
+    },
+    "seed_10000": {
+      "Q-network": 0.6523013778950454,
+      "Greedy": 0.6230235783633842
+    },
+    "seed_10001": {
+      "Q-network": 0.588363240891789,
+      "Greedy": 0.5919246298788694
+    }
+  },
+  "policy_agreement_with_greedy": {
+    "definition": "share of assignment decisions (n_candidates > 0) in which the policy selected candidate index 0, i.e. the nearest available driver (= Greedy's choice), while following its own trajectory; 30 seeds",
+    "Q-network": {
+      "mean": 0.20031595642325298,
+      "std": 0.01050265534794498,
+      "n_seeds": 30,
+      "pooled": 0.19998945878384483
+    },
+    "V-network": {
+      "mean": 0.8992006897585215,
+      "std": 0.0064209785184418736,
+      "n_seeds": 30,
+      "pooled": 0.8990476190476191
+    },
+    "Greedy": {
+      "mean": 1.0,
+      "std": 0.0,
+      "n_seeds": 30,
+      "pooled": 1.0
+    }
+  },
+  "_meta": {
+    "seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019,
+      10020,
+      10021,
+      10022,
+      10023,
+      10024,
+      10025,
+      10026,
+      10027,
+      10028,
+      10029
+    ],
+    "n_seeds": 30,
+    "q_checkpoint": "dqn_ep300",
+    "v_checkpoint": "v_best (ep109)",
+    "figure_width_cm": 16,
+    "dpi": 300,
+    "colours": {
+      "Q-network": "#1f77b4",
+      "V-network": "#ff7f0e",
+      "Greedy": "#7f7f7f",
+      "Random": "#c7c7c7",
+      "Hungarian-Batch": "#d62728",
+      "Hungarian-Resolve": "#2ca02c"
+    },
+    "bootstrap": "BCa, 10,000 resamples, numpy default_rng(0)",
+    "tost_margin": 0.015
+  }
+}
